@@ -13,9 +13,14 @@ def test_progressbar():
         time.sleep(0.05)
     print()
 
-    bar2 = wmtext.progressbar(maximum=0)
-    print()
-    bar2.update(0.00001)
+    # Issue 1: a non-positive maximum is invalid and should raise a ValueError
+    for bad_max in (0, -1):
+        try:
+            wmtext.progressbar(maximum=bad_max)
+            print("FAIL: progressbar(maximum={}) did not raise".format(bad_max))
+        except ValueError as err:
+            print("OK: progressbar(maximum={}) raised ValueError({})".format(
+                bad_max, err))
     print()
 
     bar3 = wmtext.progressbar(maximum=5326)

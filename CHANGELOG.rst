@@ -1,6 +1,16 @@
 Minchin.Text Changelog
 ======================
 
+v 7.0.1 [unreleased]
+--------------------
+
+- ``progressbar`` now raises a ``ValueError`` when given a non-positive
+  ``maximum``, instead of silently clamping it to an unusable near-zero value
+  that displayed nonsense output (or, in much older versions, crashed with a
+  division-by-zero error). Fixes `Issue #1
+  <https://github.com/minchinweb/minchin.text/issues/1>`_.
+
+
 v 7.0.0 [2025-10-24]
 --------------------
 

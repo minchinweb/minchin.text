@@ -360,8 +360,9 @@ class progressbar(object):
 
     @maximum.setter
     def maximum(self, value):
-        # something slightly above zero
-        self._maximum = max(max(self.current, value), 0.000001)
+        if value <= 0:
+            raise ValueError("invalid maximum: '%s'" % value)
+        self._maximum = max(self.current, value)
         self._calc_length()
 
     def _calc_length(self):
