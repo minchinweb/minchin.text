@@ -4,6 +4,8 @@ Minchin.Text Changelog
 v 7.1.0 [unreleased]
 --------------------
 
+- expanded ANSI code handling. Closes `Issue #6
+  <https://github.com/minchinweb/minchin.text/issues/6>`_.
 - added logging status helpers ``info()``, ``good()``, ``warn()``, and
   ``error()`` that prefix your message with coloured ``[INFO]``, ``[GOOD]``,
   ``[WARN]``, or ``[ERROR]``.

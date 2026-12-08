@@ -35,6 +35,10 @@ re_ansi_control_codes
 `````````````````````
 Compiled regex pattern for ANSI control codes, including colors.
 
+ansi_control_codes
+``````````````````
+The raw (uncompiled) regex pattern string for ANSI control codes.
+
 re_weburl
 `````````
 Compiled regex pattern for web URL's -- http, https, and naked domains like "example.com"
@@ -56,9 +60,12 @@ Available Commands
 
 length_no_ansi(mystring)
 ````````````````````````
-Takes a string, strips out the ANSI escape codes
-(used for colouring terminal output, etc.), and returns
-the length of the resulting string
+Takes a string, strips out the ANSI escape codes (used for colouring terminal
+output, etc.), and returns the length of the resulting string
+
+drop_ansi_codes(mystring)
+`````````````````````````
+Takes a string, and drops (cleans) all ANSI control codes.
 
 centered (mystring, linewidth=None, fill=" ")
 `````````````````````````````````````````````

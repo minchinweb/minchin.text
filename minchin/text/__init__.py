@@ -35,11 +35,14 @@ try:
 except NameError:
     pass
 
-#  term colour control codes
-re_ansi_control_codes = re.compile(r"\033\[[017](;[034][0-9])*m|\x1b\[[034][0-9]*m")
+# term colour control codes Matches ANSI SGR (Select Graphic Rendition)
+# sequences: ESC [ params m This covers foreground/background colors (30-49,
+# 90-107), text attributes (0-29), and combinations like "1;31" for bold red
+ansi_control_codes = r"\x1b\[(?:[0-9]+;?)*m"
+re_ansi_control_codes = re.compile(ansi_control_codes)
 
-# The regex patterns are intended only to match web URLs -- http,
-# https, and naked domains like "example.com".
+# The regex patterns are intended only to match web URLs -- http, https, and
+# naked domains like "example.com".
 # from https://gist.github.com/gruber/8891611
 re_weburl = re.compile(
     r'(?i)\b((?:https?:(?:/{1,3}|[a-z0-9%])|[a-z0-9.\-]+[.](?:com|net|org|edu|gov|mil|aero|asia|biz|cat|coop|info|int|jobs|mobi|museum|name|post|pro|tel|travel|xxx|ac|ad|ae|af|ag|ai|al|am|an|ao|aq|ar|as|at|au|aw|ax|az|ba|bb|bd|be|bf|bg|bh|bi|bj|bm|bn|bo|br|bs|bt|bv|bw|by|bz|ca|cc|cd|cf|cg|ch|ci|ck|cl|cm|cn|co|cr|cs|cu|cv|cx|cy|cz|dd|de|dj|dk|dm|do|dz|ec|ee|eg|eh|er|es|et|eu|fi|fj|fk|fm|fo|fr|ga|gb|gd|ge|gf|gg|gh|gi|gl|gm|gn|gp|gq|gr|gs|gt|gu|gw|gy|hk|hm|hn|hr|ht|hu|id|ie|il|im|in|io|iq|ir|is|it|je|jm|jo|jp|ke|kg|kh|ki|km|kn|kp|kr|kw|ky|kz|la|lb|lc|li|lk|lr|ls|lt|lu|lv|ly|ma|mc|md|me|mg|mh|mk|ml|mm|mn|mo|mp|mq|mr|ms|mt|mu|mv|mw|mx|my|mz|na|nc|ne|nf|ng|ni|nl|no|np|nr|nu|nz|om|pa|pe|pf|pg|ph|pk|pl|pm|pn|pr|ps|pt|pw|py|qa|re|ro|rs|ru|rw|sa|sb|sc|sd|se|sg|sh|si|sj|Ja|sk|sl|sm|sn|so|sr|ss|st|su|sv|sx|sy|sz|tc|td|tf|tg|th|tj|tk|tl|tm|tn|to|tp|tr|tt|tv|tw|tz|ua|ug|uk|us|uy|uz|va|vc|ve|vg|vi|vn|vu|wf|ws|ye|yt|yu|za|zm|zw)/)(?:[^\s()<>{}\[\]]+|\([^\s()]*?\([^\s()]+\)[^\s()]*?\)|\([^\s]+?\))+(?:\([^\s()]*?\([^\s()]+\)[^\s()]*?\)|\([^\s]+?\)|[^\s`!()\[\]{};:\'".,<>?«»“”‘’])|(?:(?<!@)[a-z0-9]+(?:[.\-][a-z0-9]+)*[.](?:com|net|org|edu|gov|mil|aero|asia|biz|cat|coop|info|int|jobs|mobi|museum|name|post|pro|tel|travel|xxx|ac|ad|ae|af|ag|ai|al|am|an|ao|aq|ar|as|at|au|aw|ax|az|ba|bb|bd|be|bf|bg|bh|bi|bj|bm|bn|bo|br|bs|bt|bv|bw|by|bz|ca|cc|cd|cf|cg|ch|ci|ck|cl|cm|cn|co|cr|cs|cu|cv|cx|cy|cz|dd|de|dj|dk|dm|do|dz|ec|ee|eg|eh|er|es|et|eu|fi|fj|fk|fm|fo|fr|ga|gb|gd|ge|gf|gg|gh|gi|gl|gm|gn|gp|gq|gr|gs|gt|gu|gw|gy|hk|hm|hn|hr|ht|hu|id|ie|il|im|in|io|iq|ir|is|it|je|jm|jo|jp|ke|kg|kh|ki|km|kn|kp|kr|kw|ky|kz|la|lb|lc|li|lk|lr|ls|lt|lu|lv|ly|ma|mc|md|me|mg|mh|mk|ml|mm|mn|mo|mp|mq|mr|ms|mt|mu|mv|mw|mx|my|mz|na|nc|ne|nf|ng|ni|nl|no|np|nr|nu|nz|om|pa|pe|pf|pg|ph|pk|pl|pm|pn|pr|ps|pt|pw|py|qa|re|ro|rs|ru|rw|sa|sb|sc|sd|se|sg|sh|si|sj|Ja|sk|sl|sm|sn|so|sr|ss|st|su|sv|sx|sy|sz|tc|td|tf|tg|th|tj|tk|tl|tm|tn|to|tp|tr|tt|tv|tw|tz|ua|ug|uk|us|uy|uz|va|vc|ve|vg|vi|vn|vu|wf|ws|ye|yt|yu|za|zm|zw)\b/?(?!@)))'
@@ -80,7 +83,7 @@ def _enable_windows_vt():
             if kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
                 kernel32.SetConsoleMode(handle, mode.value | 0x0004)
     # colour is cosmetic; never fail because of it
-    except Exception:  # noqa: BLE001
+    except Exception:  # noqa: BLE001, S110, W0718
         pass
 
 
@@ -134,12 +137,17 @@ COLOUR_CYCLE = [
 
 def length_no_ansi(mystring):
     """
-    Takes a string, strips out the ANSI escape codes
-    (used for colouring terminal output, etc.), and returns
-    the length of the resulting string.
+    Takes a string, strips out the ANSI escape codes (used for colouring
+    terminal output, etc.), and returns the length of the resulting string.
     """
-    newstring = re.sub(re_ansi_control_codes, "", mystring)
-    return len(newstring)
+    return len(drop_ansi_codes(mystring))
+
+
+def drop_ansi_codes(mystring):
+    """
+    Takes a string, and drops all ANSI escape codes from it.
+    """
+    return re.sub(re_ansi_control_codes, "", mystring)
 
 
 def centered(mystring, linewidth=None, fill=" "):
@@ -191,7 +199,7 @@ def query_yes_no(question, default="yes"):
     elif default == "no":
         prompt = " [(y)es / (N)o] "
     else:
-        raise ValueError("invalid default answer: '%s'" % default)
+        raise ValueError("invalid default answer: '%s'" % default)  # noqa: UP031, C0209
 
     while True:
         sys.stdout.write(question + prompt)
@@ -234,7 +242,7 @@ def query_yes_no_all(question, default="yes"):
     elif default == "all":
         prompt = " [(y)es / (n)o / (A)ll] "
     else:
-        raise ValueError("invalid default answer: '%s'" % default)  # noqa: UP031
+        raise ValueError("invalid default answer: '%s'" % default)  # noqa: UP031, C0209
 
     while True:
         sys.stdout.write(question + prompt)
@@ -285,7 +293,7 @@ def query_yes_no_all_none(question, default="yes"):
     elif default == "none":
         prompt = " [(y)es / (n)o / (a)ll / none (X)] "
     else:
-        raise ValueError("invalid default answer: '%s'" % default)  # noqa: UP031
+        raise ValueError("invalid default answer: '%s'" % default)  # noqa: UP031, C0209
 
     while True:
         sys.stdout.write(question + prompt)
@@ -329,7 +337,7 @@ def query_yes_quit(question, default="quit"):
     elif default == "quit":
         prompt = " [(y)es / (Q)uit] "
     else:
-        raise ValueError("invalid default answer: '%s'" % default)  # noqa: UP031
+        raise ValueError("invalid default answer: '%s'" % default)  # noqa: UP031, C0209
 
     while True:
         sys.stdout.write(question + prompt)
