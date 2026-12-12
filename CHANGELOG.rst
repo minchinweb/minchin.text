@@ -1,6 +1,8 @@
 Minchin.Text Changelog
 ======================
 
+- package (visual) tests with the library
+
 v 7.0.0 [2025-10-24]
 --------------------
 

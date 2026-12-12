@@ -1,16 +1,18 @@
-'''Progress Bar visual test for `minchin.text`'''
+"""Progress Bar visual test for `minchin.text`"""
 
 import time
-from minchin import text as wmtext
+
+import minchin.text as wmtext
 
 
-def test_progressbar():
-    print('Progress Bar test, minchin.text v{}'.format(wmtext.__version__))
+def test_progressbar(screen_test=False):
+    print("Progress Bar test, minchin.text v{}".format(wmtext.__version__))
 
     bar1 = wmtext.progressbar()
     for i in range(0, 101):
         bar1.update(i)
-        time.sleep(0.05)
+        if screen_test:
+            time.sleep(0.05)
     print()
 
     bar2 = wmtext.progressbar(maximum=0)
@@ -21,17 +23,19 @@ def test_progressbar():
     bar3 = wmtext.progressbar(maximum=5326)
     for i in range(0, 5327):
         bar3.update(i)
-        #time.sleep(0.01)
+        # time.sleep(0.01)
     print()
 
     bar4 = wmtext.progressbar(maximum=2534, time_interval=1)
     for i in range(0, 2535):
         bar4.update(i)
-        time.sleep(0.01)
+        if screen_test:
+            time.sleep(0.01)
     print()
 
 
 if __name__ == "__main__":
     import colorama
+
     colorama.init()
-    test_progressbar()
+    test_progressbar(screen_test=True)

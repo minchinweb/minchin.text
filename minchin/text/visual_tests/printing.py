@@ -1,7 +1,9 @@
 """Centered visual test for `minchin.text`"""
+
 import random
 
-from minchin import text as wmtext
+import minchin.text as wmtext
+
 
 
 def test_centered():
@@ -44,3 +46,4 @@ if __name__ == "__main__":
     test_rainbow()
     print()
     test_print_cols()
+    print()

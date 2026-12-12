@@ -19,7 +19,7 @@ exclude = [
 
 [tool.setuptools.dynamic]
 # this has to be the place the version is located via static analysis
-version = {attr = "minchin.text.__version__"}
+version = {attr = "minchin.text.__init__.__version__"}
 # description = {attr = "minchin.jrnl.__description__"}  # must be pulled from file
 readme = {file = ["README.rst"], content-type = "text/x-rst"}
 # dependencies = {file = [".requirements/base.in"]}

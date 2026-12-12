@@ -7,6 +7,7 @@ Minchin.Text
 This is a helper file, containing formatting helps for creating command line
 programs.
 """
+
 from __future__ import division, print_function
 
 from collections import namedtuple
@@ -183,7 +184,7 @@ def query_yes_no_all(question, default="yes"):
     elif default == "all":
         prompt = " [(y)es / (n)o / (A)ll] "
     else:
-        raise ValueError("invalid default answer: '%s'" % default)
+        raise ValueError("invalid default answer: '%s'" % default)  # noqa: UP031
 
     while True:
         sys.stdout.write(question + prompt)
@@ -234,7 +235,7 @@ def query_yes_no_all_none(question, default="yes"):
     elif default == "none":
         prompt = " [(y)es / (n)o / (a)ll / none (X)] "
     else:
-        raise ValueError("invalid default answer: '%s'" % default)
+        raise ValueError("invalid default answer: '%s'" % default)  # noqa: UP031
 
     while True:
         sys.stdout.write(question + prompt)
@@ -278,7 +279,7 @@ def query_yes_quit(question, default="quit"):
     elif default == "quit":
         prompt = " [(y)es / (Q)uit] "
     else:
-        raise ValueError("invalid default answer: '%s'" % default)
+        raise ValueError("invalid default answer: '%s'" % default)  # noqa: UP031
 
     while True:
         sys.stdout.write(question + prompt)
