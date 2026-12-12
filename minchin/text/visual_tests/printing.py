@@ -34,6 +34,13 @@ def test_print_cols():
     wmtext.print_cols([random.randint(1, 1250) for _ in range(100)], indent=10, gap=10)
 
 
+def test_logging_helpers():
+    wmtext.info("Something to know")
+    wmtext.warn("Something you probably need to pay attention to...")
+    wmtext.error("Something broke!")
+    wmtext.good("All is good")
+
+
 if __name__ == "__main__":
     import colorama
 
@@ -47,3 +54,4 @@ if __name__ == "__main__":
     print()
     test_print_cols()
     print()
+    test_logging_helpers()

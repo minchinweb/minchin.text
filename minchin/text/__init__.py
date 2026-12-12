@@ -13,6 +13,7 @@ from __future__ import division, print_function
 from collections import namedtuple
 from enum import Enum
 import math
+import os
 import re
 import sys
 import time
@@ -20,7 +21,7 @@ import time
 import colorama
 
 __title__ = "minchin.text"
-__version__ = "7.0.1-dev"
+__version__ = "7.1.0-dev"
 __description__ = "Python library for text formatting on the command line."
 __author__ = "William Minchin"
 __email__ = "w_minchin@hotmail.com"
@@ -49,6 +50,55 @@ re_weburl = re.compile(
 re_allurl = re.compile(
     r'(?i)\b((?:[a-z][\w-]+:(?:/{1,3}|[a-z0-9%])|www\d{0,3}[.]|[a-z0-9.\-]+[.][a-z]{2,4}/)(?:[^\s()<>]+|\(([^\s()<>]+|(\([^\s()<>]+\)))*\))+(?:\(([^\s()<>]+|(\([^\s()<>]+\)))*\)|[^\s`!()\[\]{};:\'".,<>?«»“”‘’]))'
 )
+
+_vt_enabled = False
+
+
+def _enable_windows_vt():
+    """
+    Old Windows consoles need virtual-terminal processing switched on for ANSI
+    colours to work.
+
+    Not entirely unlike what ``colorama.init()`` does.
+    """
+    global _vt_enabled
+
+    # only run this once
+    if _vt_enabled:  # noqa: SIM114
+        return
+    elif os.name != "nt":
+        return
+
+    _vt_enabled = True
+    try:
+        import ctypes
+
+        kernel32 = ctypes.windll.kernel32
+        for std in (-11, -12):  # stdout, stderr
+            handle = kernel32.GetStdHandle(std)
+            mode = ctypes.c_ulong()
+            if kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+                kernel32.SetConsoleMode(handle, mode.value | 0x0004)
+    # colour is cosmetic; never fail because of it
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def use_colour(file=sys.stdout):
+    """
+    Returns whether status lines should be coloured (or not).
+
+    Environmental varaiables ``NO_COLOR`` always turns colour off;
+    ``FORCE_COLOR`` always turns it on; otherwise, colour is only used when
+    ``file`` (stdout by default) is a terminal.
+    """
+
+    if os.environ.get("NO_COLOR"):
+        return False
+    if os.environ.get("FORCE_COLOR"):
+        return True
+
+    return bool(getattr(file, "isatty", lambda: False)())
 
 
 class Answers(Enum):
@@ -307,27 +357,42 @@ def wait(sec):
 
 
 def title(text):
-    print(
-        colorama.Style.BRIGHT
-        + colorama.Fore.YELLOW
-        + colorama.Back.BLUE
-        + centered(text)
-        + colorama.Style.RESET_ALL
-    )
+    if use_colour():
+        _enable_windows_vt()
+
+        print(
+            colorama.Style.BRIGHT
+            + colorama.Fore.YELLOW
+            + colorama.Back.BLUE
+            + centered(text)
+            + colorama.Style.RESET_ALL
+        )
+    else:
+        print(centered(text))
 
 
 def subtitle(text):
-    print(colorama.Style.BRIGHT + centered(text) + colorama.Style.RESET_ALL)
+    if use_colour():
+        _enable_windows_vt()
+
+        print(colorama.Style.BRIGHT + centered(text) + colorama.Style.RESET_ALL)
+    else:
+        print(centered(text))
 
 
 def rainbow_print(text, offset=0):
-    new_text = ""
-    cycle_length = len(COLOUR_CYCLE)
-    for i in range(len(text)):
-        color_code = COLOUR_CYCLE[(i + offset) % cycle_length]
-        new_text = new_text + color_code + text[i]
-    new_text = new_text + colorama.Style.RESET_ALL
-    print(new_text)
+    if use_colour():
+        _enable_windows_vt()
+
+        new_text = ""
+        cycle_length = len(COLOUR_CYCLE)
+        for i in range(len(text)):
+            color_code = COLOUR_CYCLE[(i + offset) % cycle_length]
+            new_text = new_text + color_code + text[i]
+        new_text = new_text + colorama.Style.RESET_ALL
+        print(new_text)
+    else:
+        print(text)
 
 
 class progressbar(object):
@@ -512,6 +577,60 @@ def print_cols(obj, cols=None, gap=4, indent=0):
             if j < (cols - 1):
                 print(gap_str, end="")
         print("")  # newline
+
+
+LOG_COLOURS = {
+    "GOOD": colorama.Fore.GREEN,
+    "WARN": colorama.Fore.YELLOW,
+    "ERROR": colorama.Fore.RED,
+    "INFO": colorama.Fore.CYAN,
+}
+
+
+def _status_line(name, code, message, indent=0, file=None):
+    """
+    Print ``message`` behind a status line prefix for ``name``.
+
+    Default for ``file`` is effectivly ``sys.stdout`` (standard output).
+    """
+
+    if file is None:
+        file = sys.stdout
+
+    if use_colour(file):
+        _enable_windows_vt()
+
+        OPENING_COLOUR = LOG_COLOURS[name]
+        CLOSING_COLOUR = colorama.Style.RESET_ALL
+    else:
+        OPENING_COLOUR = ""
+        CLOSING_COLOUR = ""
+
+    INDENT: str = " " * 4 * indent
+
+    print(f"{INDENT}[{OPENING_COLOUR}{code}{CLOSING_COLOUR}] {message}", file=file)
+
+
+def info(message, code="INFO", indent=0, file=None):
+    """Print an informational status line: ``[INFO] message``."""
+    _status_line("INFO", code, message, indent, file)
+
+
+def good(message, code="GOOD", indent=0, file=None):
+    """Print a success status line: ``[GOOD] message``."""
+    _status_line("GOOD", code, message, indent, file)
+
+
+def warn(message, code="WARN", indent=0, file=None):
+    """Print a warning status line: ``[WARN] message``."""
+    _status_line("WARN", code, message, indent, file)
+
+
+def error(message, code="ERROR", indent=0, file=None):
+    """Print an error status line: ``[ERROR] message``."""
+    if file is None:
+        file = sys.stderr
+    _status_line("ERROR", code, message, indent, file)
 
 
 # To-Do:

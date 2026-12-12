@@ -129,6 +129,38 @@ rainbow_print(text, offset=0)
 Prints out ``text`` in a cycle of rainbow-esque colors!
 
 
+Logging Helpers
+---------------
+
+Status lines: ``[GOOD]`` (green), ``[WARN]`` (yellow), ``[ERROR]`` (red), and
+``[INFO]`` (cyan), with only the code coloured::
+
+    [GOOD] All systems go.
+    [WARN] Something needs a look.
+    [ERROR] Something broke.
+    [INFO] So you know...
+
+Lines go to stdout by default, set ``file`` to something else to change that.
+Set ``code`` if you want a differnt prefix. Use ``indent`` to bump the message
+in.
+
+info(message, code="INFO", indent=0, file=sys.stdout)
+````````````````````````````````````
+Log display of something neutral, coloured cyan: ``[INFO] message``.
+
+good(message, code="GOOD", indent=0, file=sys.stdout)
+````````````````````````````````````
+Log display of a success, coloured green: ``[GOOD] message``.
+
+warn(message, code="WARN", indent=0, file=sys.stdout)
+````````````````````````````````````
+Log display of a warning, coloured yellow: ``[WARN] message``.
+
+error(message, code="ERROR", indent=0, file=sys.stderr)
+`````````````````````````````````````
+Log display of an error, coloured red: ``[ERROR] message``.
+
+
 progressbar (class)
 -------------------
 
