@@ -5,7 +5,6 @@ import random
 import minchin.text as wmtext
 
 
-
 def test_centered():
     print(wmtext.centered("1. Basic"))
     print(wmtext.centered("2. Other Fill", fill="*"))
@@ -41,7 +40,7 @@ def test_logging_helpers():
     wmtext.good("All is good")
 
 
-if __name__ == "__main__":
+def main():
     import colorama
 
     colorama.init()
@@ -55,3 +54,8 @@ if __name__ == "__main__":
     test_print_cols()
     print()
     test_logging_helpers()
+    print()
+
+
+if __name__ == "__main__":
+    main()

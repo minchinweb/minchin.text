@@ -4,9 +4,9 @@ Minchin.Text Changelog
 v 7.1.0 [unreleased]
 --------------------
 
-- added logging helpers ``info()``, ``good()``, ``warn()``, and ``error()``
-  that prefix your message with coloured ``[INFO]``, ``[GOOD]``, ``[WARN]``, or
-  ``[ERROR]``.
+- added logging status helpers ``info()``, ``good()``, ``warn()``, and
+  ``error()`` that prefix your message with coloured ``[INFO]``, ``[GOOD]``,
+  ``[WARN]``, or ``[ERROR]``.
 - package (visual) tests with the library
 
 v 7.0.0 [2025-10-24]

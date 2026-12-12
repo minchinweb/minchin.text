@@ -34,8 +34,12 @@ def test_progressbar(screen_test=False):
     print()
 
 
-if __name__ == "__main__":
+def main(screen_test=False):
     import colorama
 
     colorama.init()
-    test_progressbar(screen_test=True)
+    test_progressbar(screen_test=screen_test)
+
+
+if __name__ == "__main__":
+    main(screen_test=True)
