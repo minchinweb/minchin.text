@@ -53,6 +53,8 @@ def main():
     print()
     test_print_cols()
     print()
+    wmtext.clock_on_right("y" * 90)
+    print()
     test_logging_helpers()
     print()
 

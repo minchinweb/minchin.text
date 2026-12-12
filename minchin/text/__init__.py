@@ -158,8 +158,8 @@ def centered(mystring, linewidth=None, fill=" "):
 def clock_on_right(mystring):
     """Takes a string, and prints it with the time right aligned."""
     taken = length_no_ansi(mystring)
-    padding = (get_terminal_size().columns - 1) - taken - 5
     clock = time.strftime("%I:%M", time.localtime())
+    padding = max((get_terminal_size().columns - 1) - taken - 5, 1)
     print(mystring + " " * padding + clock)
 
 
