@@ -38,6 +38,7 @@ dynamic = [
     # "dependencies",
     # "optional-dependencies",
 ]
+requires-python = ">=3.6"
 authors = [
     {name = "William Minchin", email="w_minchin@hotmail.com" },
 ]
