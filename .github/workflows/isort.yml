@@ -1,0 +1,39 @@
+name: Auto-sort Imports with isort
+
+on:
+  push:
+    branches: [ master, dev ]
+  pull_request:
+    branches: [ master, dev ]
+  workflow_dispatch:
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: ${{ github.head_ref || github.ref_name }}
+
+    - name: Run isort
+      uses: olance/isort-action@79c441b9e46c88ab6cfcdaf83043569b70bbc17d
+      with:
+        args: .
+
+    - name: Commit changes
+      if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+      run: |
+        git config --local user.email "actions@github.com"
+        git config --local user.name "GitHub Actions"
+        git add -A && git diff-index --cached --quiet HEAD || git commit -m '🤖 isort auto-applied'
+
+    - name: Push changes
+      if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+      uses: ad-m/github-push-action@v1.3.0
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        branch: ${{ github.head_ref || github.ref_name }}
