@@ -152,19 +152,19 @@ Set ``code`` if you want a differnt prefix. Use ``indent`` to bump the message
 in.
 
 info(message, code="INFO", indent=0, file=sys.stdout)
-````````````````````````````````````
+`````````````````````````````````````````````````````
 Log display of something neutral, coloured cyan: ``[INFO] message``.
 
 good(message, code="GOOD", indent=0, file=sys.stdout)
-````````````````````````````````````
+`````````````````````````````````````````````````````
 Log display of a success, coloured green: ``[GOOD] message``.
 
 warn(message, code="WARN", indent=0, file=sys.stdout)
-````````````````````````````````````
+`````````````````````````````````````````````````````
 Log display of a warning, coloured yellow: ``[WARN] message``.
 
 error(message, code="ERROR", indent=0, file=sys.stderr)
-`````````````````````````````````````
+```````````````````````````````````````````````````````
 Log display of an error, coloured red: ``[ERROR] message``.
 
 
@@ -199,7 +199,11 @@ Contributions are welcome!
 
 Tests
 -----
-Located in the `test` folder. Each is a "visual test", so they need to be run and the output manually examined.
+Located in the ``tests`` sub-folder.
+
+A second batch of "visual tests" are in the ``visual_tests`` subfolder; run
+these are review their output by hand. These can also be run with ``invoke
+visual-test``.
 
 License
 -------

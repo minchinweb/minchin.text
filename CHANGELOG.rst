@@ -1,9 +1,14 @@
 Minchin.Text Changelog
 ======================
 
-v 7.1.0 [unreleased]
+v 7.1.0 [2026-12-12]
 --------------------
 
+- only Python 3.6 or newer runs (already was the case, due to the use of
+  f-strings); building requires Python 3.9 or newer (due to ``setuptools`` and
+  the license specifier format)
+- add GitHub CI
+- change internal file layout (``text.py`` --> ``text/__init__.py``)
 - expanded ANSI code handling. Closes `Issue #6
   <https://github.com/minchinweb/minchin.text/issues/6>`_.
 - added logging status helpers ``info()``, ``good()``, ``warn()``, and
