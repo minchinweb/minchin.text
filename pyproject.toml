@@ -50,6 +50,7 @@ dependencies = [
     "backports.shutil_get_terminal_size >= 1.0.0; python_version == '2.6' ",
     "backports.shutil_get_terminal_size >= 1.0.0; python_version == '2.7' ",
     "backports.shutil_get_terminal_size >= 1.0.0; python_version == '3.2' ",
+    "enum34 >= 1.1.6; python_version < '3.4' ",
 ]
 license = "MIT"
 license-files = ["LICEN[CS]E*", ]
@@ -79,6 +80,8 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     # "Programming Language :: Python :: 3 :: Only",
     "Natural Language :: English",
     "Intended Audience :: Developers",
