@@ -18,23 +18,16 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+        python: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
         exclude:
-          # ubuntu-latest no longer ships Python 3.8 or 3.9; run them on 22.04 below
-          - os: ubuntu-latest
-            python: "3.8"
+          # ubuntu-latest no longer ships Python 3.9; run it on 22.04 below
           - os: ubuntu-latest
             python: "3.9"
         include:
           # End-of-life: failures are allowed
-          - python: "3.8"
-            allowed_failure: true
           - python: "3.9"
             allowed_failure: true
           - python: "3.10"
-            allowed_failure: true
-          - os: ubuntu-22.04
-            python: "3.8"
             allowed_failure: true
           - os: ubuntu-22.04
             python: "3.9"
@@ -49,7 +42,7 @@ jobs:
       - name: Run tests
         run: python -m pytest -q
 
-  # Best effort: actions/setup-python does not provide Python 3.6-3.7
+  # Best effort: actions/setup-python does not provide Python 3.6-3.8
   # on current runners, so these come from official python:X containers
   # (Linux) or python.org installers (Windows). Old Pythons may not be able to
   # reach PyPI over TLS, so this job does not block the workflow.
@@ -71,6 +64,10 @@ jobs:
             python: "3.7"
             container: python:3.7
             deps: colorama pytest
+          - os: ubuntu-latest
+            python: "3.8"
+            container: python:3.8
+            deps: colorama pytest
           - os: windows-latest
             python: "3.6"
             full: 3.6.8
@@ -80,6 +77,11 @@ jobs:
             python: "3.7"
             full: 3.7.9
             installer: python-3.7.9-amd64.exe
+            deps: colorama pytest
+          - os: windows-latest
+            python: "3.8"
+            full: 3.8.10
+            installer: python-3.8.10-amd64.exe
             deps: colorama pytest
     steps:
       # v3 rather than v4: v4 needs a newer glibc than the older python:X images ship
