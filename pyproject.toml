@@ -13,8 +13,7 @@ exclude = [
   "dist",
   "docs",
   "env",
-  "test",
-  "tests",
+  ".pytest_cache",
 ]
 
 [tool.setuptools.dynamic]
@@ -63,15 +62,7 @@ classifiers = [
     # 'Development Status :: 6 - Mature',
     # 'Development Status :: 7 - Inactive',
     "Environment :: Console",
-    # "Programming Language :: Python :: 2",
-    "Programming Language :: Python :: 2.6",
-    "Programming Language :: Python :: 2.7",
-    # "Programming Language :: Python :: 2 :: Only",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.2",
-    "Programming Language :: Python :: 3.3",
-    "Programming Language :: Python :: 3.4",
-    "Programming Language :: Python :: 3.5",
     "Programming Language :: Python :: 3.6",
     "Programming Language :: Python :: 3.7",
     "Programming Language :: Python :: 3.8",
@@ -82,7 +73,6 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
-    # "Programming Language :: Python :: 3 :: Only",
     "Natural Language :: English",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
@@ -112,6 +102,7 @@ test = [
 ]
 dev = [
     "black",
+    "isort",
 ]
 # lint = [
 #     "black",

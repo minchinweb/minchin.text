@@ -19,6 +19,12 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+        exclude:
+          # ubuntu-latest no longer ships Python 3.8 or 3.9; run them on 22.04 below
+          - os: ubuntu-latest
+            python: "3.8"
+          - os: ubuntu-latest
+            python: "3.9"
         include:
           # End-of-life: failures are allowed
           - python: "3.8"
@@ -26,6 +32,12 @@ jobs:
           - python: "3.9"
             allowed_failure: true
           - python: "3.10"
+            allowed_failure: true
+          - os: ubuntu-22.04
+            python: "3.8"
+            allowed_failure: true
+          - os: ubuntu-22.04
+            python: "3.9"
             allowed_failure: true
     steps:
       - uses: actions/checkout@v4
@@ -37,7 +49,7 @@ jobs:
       - name: Run tests
         run: python -m pytest -q
 
-  # Best effort: actions/setup-python does not provide Python 2.x or 3.2-3.7
+  # Best effort: actions/setup-python does not provide Python 3.6-3.7
   # on current runners, so these come from official python:X containers
   # (Linux) or python.org installers (Windows). Old Pythons may not be able to
   # reach PyPI over TLS, so this job does not block the workflow.
@@ -52,18 +64,6 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            python: "2.7"
-            container: python:2.7
-            deps: colorama backports.shutil_get_terminal_size "enum34>=1.1.6" mock pytest
-          - os: ubuntu-latest
-            python: "3.4"
-            container: python:3.4
-            deps: colorama pytest
-          - os: ubuntu-latest
-            python: "3.5"
-            container: python:3.5
-            deps: colorama pytest
-          - os: ubuntu-latest
             python: "3.6"
             container: python:3.6
             deps: colorama pytest
@@ -72,44 +72,14 @@ jobs:
             container: python:3.7
             deps: colorama pytest
           - os: windows-latest
-            python: "2.6"
-            full: 2.6.9
-            installer: python-2.6.9.amd64.msi
-            deps: colorama backports.shutil_get_terminal_size "enum34>=1.1.6" mock pytest
-          - os: windows-latest
-            python: "2.7"
-            full: 2.7.18
-            installer: python-2.7.18.amd64.msi
-            deps: colorama backports.shutil_get_terminal_size "enum34>=1.1.6" mock pytest
-          - os: windows-latest
-            python: "3.2"
-            full: 3.2.5
-            installer: python-3.2.5.amd64.msi
-            deps: colorama backports.shutil_get_terminal_size "enum34>=1.1.6" mock pytest
-          - os: windows-latest
-            python: "3.3"
-            full: 3.3.7
-            installer: python-3.3.7.amd64.msi
-            deps: colorama "enum34>=1.1.6" pytest
-          - os: windows-latest
-            python: "3.4"
-            full: 3.4.4
-            installer: python-3.4.4.amd64.msi
-            deps: colorama pytest
-          - os: windows-latest
-            python: "3.5"
-            full: 3.5.10
-            installer: python-3.5.10-amd64.exe
-            deps: colorama pytest
-          - os: windows-latest
             python: "3.6"
-            full: 3.6.15
-            installer: python-3.6.15-amd64.exe
+            full: 3.6.8
+            installer: python-3.6.8-amd64.exe
             deps: colorama pytest
           - os: windows-latest
             python: "3.7"
-            full: 3.7.17
-            installer: python-3.7.17-amd64.exe
+            full: 3.7.9
+            installer: python-3.7.9-amd64.exe
             deps: colorama pytest
     steps:
       # v3 rather than v4: v4 needs a newer glibc than the older python:X images ship
