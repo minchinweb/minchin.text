@@ -180,7 +180,8 @@ This class is used to create and then update a 'progress bar', like:
 
 progressbar(current=0, maximum=100, bar_color=colorama.Fore.GREEN)
 ``````````````````````````````````````````````````````````````````
-Creates a progress bar class. Prints the progress bar.
+Creates a progress bar class. Pass ``disable=True`` to count updates without
+printing the bar or querying the terminal size, e.g. in a headless job.
 
 progressbar.update(currently=None)
 ``````````````````````````````````

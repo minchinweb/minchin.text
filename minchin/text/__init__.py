@@ -404,6 +404,8 @@ def rainbow_print(text, offset=0):
 
 
 class progressbar(object):
+    """Set disable=True to track progress without querying or writing to a terminal."""
+
     # current = 0
     # maximum = 100
     # bar_color = colorama.Fore.GREEN
@@ -420,7 +422,9 @@ class progressbar(object):
         bar_color=colorama.Fore.GREEN,
         time_interval=0.1,
         stream=sys.stdout.write,
+        disable=False,
     ):
+        self.disable = disable
         self.current = max(min(current, maximum), 0)
         self.maximum = maximum
         self.color = bar_color
@@ -439,6 +443,8 @@ class progressbar(object):
         self._calc_length()
 
     def _calc_length(self):
+        if self.disable:
+            return
         self.length = (get_terminal_size().columns - 1) - (
             len(f"{self.maximum:,}") * 2 + 6 + 1
         )
@@ -456,6 +462,9 @@ class progressbar(object):
             self.current += 1
         else:
             self.current = max(currently, 0)
+
+        if self.disable:
+            return
 
         # update counter only if enough time has passed
         if (
